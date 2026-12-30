@@ -39,7 +39,7 @@ Next, we search for satellite images that cover our AoI (i.e. Rhodes) in the [Se
 import pystac_client
 
 api_url = "https://earth-search.aws.element84.com/v1"
-collection_id = "sentinel-2-c1-l2a"
+collection_id = "sentinel-2-l2a"
 
 client = pystac_client.Client.open(api_url)
 search = client.search(
@@ -50,6 +50,12 @@ search = client.search(
 
 item_collection = search.item_collection()
 ```
+
+::: callout
+## Sentinel-2 L2A vs. Collection 1 (`sentinel-2-c1-l2a`)
+
+Earth Search also indexes the reprocessed `sentinel-2-c1-l2a` (Collection 1) archive. Because Collection 1 products use updated radiometric processing and offset conventions, keeping `sentinel-2-l2a` consistent across episodes ensures that reflectance scaling and spectral indices (such as the burned-area classification in Episode 9) behave identically across the lesson.
+:::
 
 [odc-stac](https://odc-stac.readthedocs.io/en/latest/?badge=latest) can ingest directly our search results and create a Xarray DataSet object from the STAC metadata that are present in the `item_collection`. By specifying `groupby='solar_day'`, odc-stac automatically groups and merges images corresponding to the same date of acquisition. `chunks={...}` sets up the resulting data cube using Dask arrays, thus enabling lazy loading (and further operations). `use_overviews=True` tells odc-stac to directly load lower-resolution versions of the images from the overviews, if these are available in Cloud Optimized Geotiffs (COGs). We set the resolution of the data cube using the `resolution` argument, and define the AoI using the bounding box (`bbox`). We decided to set the resolution to 20 in order to limit the size of the images a bit.
 
@@ -79,7 +85,7 @@ Coordinates:
   * x            (x) float64 21kB 5.613e+05 5.613e+05 ... 6.126e+05 6.126e+05
     spatial_ref  int32 4B 32635
   * time         (time) datetime64[ns] 200B 2023-07-01T09:10:15.805000 ... 20...
-Data variables: (12/18)
+Data variables: (12/16)
     red          (time, y, x) uint16 418MB dask.array<chunksize=(1, 2048, 2048), meta=np.ndarray>
     green        (time, y, x) uint16 418MB dask.array<chunksize=(1, 2048, 2048), meta=np.ndarray>
     blue         (time, y, x) uint16 418MB dask.array<chunksize=(1, 2048, 2048), meta=np.ndarray>
@@ -91,8 +97,8 @@ Data variables: (12/18)
     aot          (time, y, x) uint16 418MB dask.array<chunksize=(1, 2048, 2048), meta=np.ndarray>
     coastal      (time, y, x) uint16 418MB dask.array<chunksize=(1, 2048, 2048), meta=np.ndarray>
     nir09        (time, y, x) uint16 418MB dask.array<chunksize=(1, 2048, 2048), meta=np.ndarray>
-    cloud        (time, y, x) uint8 209MB dask.array<chunksize=(1, 2048, 2048), meta=np.ndarray>
-    snow         (time, y, x) uint8 209MB dask.array<chunksize=(1, 2048, 2048), meta=np.ndarray>
+    swir16       (time, y, x) uint16 418MB dask.array<chunksize=(1, 2048, 2048), meta=np.ndarray>
+    wvp          (time, y, x) uint16 418MB dask.array<chunksize=(1, 2048, 2048), meta=np.ndarray>
 ```
 
 ## Working with the data cube
