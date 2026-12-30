@@ -214,7 +214,7 @@ our search criteria to narrow down our search for images of that period.
 ::: challenge
 ## Exercise: Search satellite scenes with a time filter
 
-Search for all the available Sentinel-2 scenes in the `sentinel-2-c1-l2a` collection that have been recorded between
+Search for all the available Sentinel-2 scenes in the `sentinel-2-l2a` collection that have been recorded between
 1st of July 2023 and 31st of August 2023 (few weeks before and after the time in which the wildfire took place).
 
 Hint: You can find the input argument and the required syntax in the documentation of `client.search` (which you can access from
